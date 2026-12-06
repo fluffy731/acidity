@@ -1,0 +1,36 @@
+{
+  "_note": "Test fixture for scripts/humanitix_drift.js. Shape is modelled on the Humanitix public API list-events response; confirm against a real response once an API key exists. Run with --today 2026-12-07.",
+  "events": [
+    {
+      "name": "The Narrative — Contemporary Jazz Trio",
+      "slug": "the-narrative-contemporary-jazz-trio",
+      "url": "https://events.humanitix.com/the-narrative-contemporary-jazz-trio",
+      "startDate": "2026-12-12T10:00:00.000Z",
+      "endDate": "2026-12-12T12:00:00.000Z",
+      "public": true
+    },
+    {
+      "name": "Jazz session: Christmas Jazz Medley",
+      "slug": "jazz-session-christmas-jazz-medley",
+      "url": "https://events.humanitix.com/jazz-session-christmas-jazz-medley",
+      "startDate": "2026-12-20T09:00:00.000Z",
+      "endDate": "2026-12-20T11:00:00.000Z",
+      "public": true
+    },
+    {
+      "name": "New Year's Eve Jazz Countdown",
+      "slug": "nye-jazz-countdown",
+      "url": "https://events.humanitix.com/nye-jazz-countdown",
+      "startDate": "2026-12-31T09:30:00.000Z",
+      "endDate": "2026-12-31T12:30:00.000Z",
+      "public": true
+    },
+    {
+      "name": "Draft Event Not Yet Public",
+      "slug": "draft-event",
+      "url": "https://events.humanitix.com/draft-event",
+      "startDate": "2026-12-27T09:00:00.000Z",
+      "public": false
+    }
+  ]
+}

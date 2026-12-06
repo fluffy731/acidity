@@ -1,0 +1,66 @@
+name: Humanitix drift check
+
+# Daily check that assets/js/events-data.js still matches what is live on
+# Humanitix. It only reports; it never edits the site. Drift opens (or updates)
+# a single GitHub issue labelled "humanitix-drift", and closes it when clean.
+#
+# Setup (one-off, by the Humanitix account owner):
+#   Humanitix > Account > Advanced > API keys > create a scoped key with read
+#   access to events, then add it here as the repository secret
+#   HUMANITIX_API_KEY (Settings > Secrets and variables > Actions).
+#
+# Cost: this repo is public, so Actions minutes are free. A run takes ~1 min.
+# Note: GitHub pauses scheduled workflows after 60 days with no repo activity.
+
+on:
+  schedule:
+    - cron: '17 20 * * *'   # 07:17 Melbourne (AEDT), daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: humanitix-drift
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # A failure here (missing key, API error, unexpected response) fails the
+      # run on purpose, so a broken sync is never mistaken for "no drift".
+      - name: Compare Humanitix with events-data.js
+        id: drift
+        env:
+          HUMANITIX_API_KEY: ${{ secrets.HUMANITIX_API_KEY }}
+        run: node scripts/humanitix_drift.js --out drift-report.md
+
+      - name: Open or update the drift issue
+        if: steps.drift.outputs.drift == 'true'
+        run: |
+          gh label create humanitix-drift --color FBCA04 \
+            --description "Website events differ from Humanitix" 2>/dev/null || true
+          existing=$(gh issue list --label humanitix-drift --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file drift-report.md
+            gh issue comment "$existing" --body "Re-checked $(date -u +%Y-%m-%d): drift still present. Report above updated."
+          else
+            gh issue create --label humanitix-drift \
+              --title "Humanitix and website events have drifted" \
+              --body-file drift-report.md
+          fi
+
+      - name: Close the drift issue when clean
+        if: steps.drift.outputs.drift == 'false'
+        run: |
+          existing=$(gh issue list --label humanitix-drift --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "Resolved: the website programme matches Humanitix as of $(date -u +%Y-%m-%d)."
+          fi
