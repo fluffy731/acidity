@@ -741,6 +741,23 @@ const VENUE_EVENTS = [
     earlyBirdLabel: 'EARLY BIRD ENDS 11 DEC · 8:30PM',
     calType: 'session',
     isPublic: true
+  },
+  {
+    id: 'christmas-jazz-medley-20-dec',
+    dateStart: '2026-12-20',
+    title: 'Christmas Jazz Medley',
+    artist: 'Yolanda Li',
+    genres: ['Christmas Jazz', 'Swing', 'Soul', 'Improvisation'],
+    music: '20:00',
+    timeEnd: '22:00',
+    status: 'ticketed',
+    ctaType: 'book',
+    ticketUrl: 'https://events.humanitix.com/jazz-session-christmas-jazz-medley',
+    poster: null,
+    description: 'A one-night live jazz set mixing Christmas standards with swing, soul and improvisation, led by vocalist Yolanda Li. Full lineup to be announced.',
+    schedule: ['8PM — Performance begins', '10PM — Finish'],
+    calType: 'session',
+    isPublic: true
   }
 ];
 
