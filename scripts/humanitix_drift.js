@@ -33,6 +33,9 @@ const path = require('path');
 
 const API_BASE = process.env.HUMANITIX_API_BASE || 'https://api.humanitix.com/v1';
 const TZ = 'Australia/Melbourne';
+// Humanitix events at the venue that Acidity does not organise, so the
+// drift check skips them (Sound Sample Louis Armstrong Tribute).
+const IGNORED_SLUGS = new Set(['wonderful-world-louis-armstrong-tribute-or-music-of-the-jazz-legend-and-superstar']);
 
 function arg(name) {
   const i = process.argv.indexOf(name);
@@ -131,6 +134,8 @@ function stubFor(ev, d) {
 function compare(venueEvents, humanitixEvents, today) {
   const live = humanitixEvents.filter(e => e.slug && e.live);
   const liveBySlug = new Map(live.map(e => [e.slug, e]));
+    // Skip events Acidity does not organise (see IGNORED_SLUGS above).
+    const checkedLive = live.filter(ev => !IGNORED_SLUGS.has(ev.slug));
   const fileBySlug = new Map();
   venueEvents.forEach(v => {
     const s = slugOf(v.ticketUrl);
@@ -143,7 +148,7 @@ function compare(venueEvents, humanitixEvents, today) {
   const orphans = [];
   const dateMismatches = [];
 
-  live.forEach(ev => {
+  checkedLive.forEach(ev => {
     const futureDates = ev.dates.filter(d => d.date >= today);
     if (!futureDates.length) return;
     const mine = fileBySlug.get(ev.slug) || [];
