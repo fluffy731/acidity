@@ -763,6 +763,31 @@ const VENUE_EVENTS = [
     generalPrice: '$20',
     calType: 'session',
     isPublic: true
+  },
+  {
+    id: 'louis-armstrong-tribute-02-jan',
+    dateStart: '2027-01-02',
+    dateEnd: '2027-01-03',
+    title: 'Wonderful World — The Music of Louis Armstrong',
+    genres: ['Jazz Tribute', 'Swing', 'Vocal Jazz'],
+    music: '20:00',
+    timeEnd: '22:00',
+    status: 'ticketed',
+    ctaType: 'book',
+    ctaLabel: 'Tickets $35 ↗',
+    ticketUrl: 'https://events.humanitix.com/wonderful-world-louis-armstrong-tribute-or-music-of-the-jazz-legend-and-superstar',
+    poster: null,
+    description: 'Two evenings celebrating Louis Armstrong — a five-piece ensemble brings his timeless music to life, from What a Wonderful World to Hello, Dolly! and La Vie en Rose.',
+    lineup: ['Trumpet — Daimon Brunton', 'Vocals — Greta Williams', 'Guitar — Tony Yang', 'Bass — James Shortland', 'Drums — Zayne Guo'],
+    price: 'General Admission $35 · Early Bird $28',
+    schedule: ['8PM — Performance begins', '10PM — Finish'],
+    admission: 'General Admission $35 + booking fee · Early Bird $28 + booking fee.',
+    generalPrice: '$35',
+    earlyBirdPrice: '$28',
+    showDates: ['2027-01-02T20:00:00+11:00', '2027-01-03T20:00:00+11:00'],
+    showDurationHours: 2,
+    calType: 'session',
+    isPublic: true
   }
 ];
 
