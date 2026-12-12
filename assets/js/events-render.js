@@ -575,8 +575,8 @@
         <div class="hero-folio" aria-hidden="true"><span>ACD.</span><span>${String(index + 1).padStart(2, '0')}</span></div>
         <div class="hero-feature-media${item.preservePoster || isFeature ? ' is-contain' : ''}">${media}</div>
         <div class="hero-feature-body">
-          <div class="hero-eyebrow">${isFeature ? 'FEATURE PROGRAMME / ONE NIGHT' : 'CURRENT PROGRAMME / RICHMOND, MELBOURNE'}</div>
-          <p class="hero-lead">${isFeature ? 'Live music.<br>DJ sets after dark.' : 'Coffee by day.<br>Live sound after dark.'}</p>
+          <div class="hero-eyebrow">${isFeature ? `FEATURE PROGRAMME / ${item.dateEnd ? 'TWO NIGHTS' : 'ONE NIGHT'}` : 'CURRENT PROGRAMME / RICHMOND, MELBOURNE'}</div>
+          <p class="hero-lead">${isFeature ? (item.featureLead || 'Live music.<br>After dark.') : 'Coffee by day.<br>Live sound after dark.'}</p>
           <span class="hero-feature-tag">${isFeature ? `${String(dayNum(item.dateStart)).padStart(2, '0')} ${monthShort(item.dateStart).toUpperCase()} ${yearOf(item.dateStart)}` : `Next Session${fileTag}`}</span>
           <h2 class="hero-feature-title">${titleHtml}</h2>
           <p class="hero-feature-desc">${desc}</p>

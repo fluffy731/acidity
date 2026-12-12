@@ -553,8 +553,7 @@ const VENUE_EVENTS = [
     description: 'Acidity presents a Halloween music party with live music, DJ sets, costumes and a late-night programme.',
     schedule: ['6PM — Programme begins', 'Late — Finish'],
     calType: 'feature',
-    isPublic: true,
-    isFeature: true
+    isPublic: true
   },
   {
     id: 'tripside-life-07-nov',
@@ -763,6 +762,37 @@ const VENUE_EVENTS = [
     generalPrice: '$20',
     calType: 'session',
     isPublic: true
+  },
+  {
+    id: 'wonderful-world-louis-armstrong',
+    dateStart: '2027-01-02',
+    dateEnd: '2027-01-03',
+    title: 'Wonderful World',
+    artist: 'The Music of Louis Armstrong',
+    genres: ['Louis Armstrong Tribute', 'Vocal Jazz', 'Swing', 'Jazz Classics'],
+    music: '20:00',
+    timeEnd: '22:00',
+    status: 'ticketed',
+    ctaType: 'book',
+    ctaLabel: 'Early Bird $28 ↗',
+    ticketUrl: 'https://events.humanitix.com/wonderful-world-louis-armstrong-tribute-or-music-of-the-jazz-legend-and-superstar',
+    poster: 'posters/wonderful-world-louis-armstrong-portrait.jpg',
+    video: 'wonderful-world-louis-armstrong-hover.m4v',
+    preservePoster: true,
+    featureLead: 'Two nights.<br>The music of Louis Armstrong.',
+    heroDescription: 'A five-piece ensemble celebrates the melodies, trumpet and voice that made Louis Armstrong’s sound unforgettable.',
+    description: 'Across two evenings at Acidity, a five-piece ensemble brings Louis Armstrong’s timeless music to life, celebrating the melodies, trumpet and vocals that made his sound unforgettable.',
+    lineup: ['Daimon Brunton — Trumpet', 'Greta Williams — Vocals', 'Tony Yang — Guitar', 'James Shortland — Bass', 'Zayne Guo — Drums'],
+    schedule: ['8PM — Performance begins', '10PM — Finish'],
+    admission: 'Early Bird $28 · General Admission $35 · Refunds available up to 7 days before the event.',
+    price: 'Early Bird $28 · General Admission $35',
+    earlyBirdPrice: '$28',
+    generalPrice: '$35',
+    showDates: ['2027-01-02T20:00:00+11:00', '2027-01-03T20:00:00+11:00'],
+    showDurationHours: 2,
+    calType: 'feature',
+    isPublic: true,
+    isFeature: true
   }
 ];
 

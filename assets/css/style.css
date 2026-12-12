@@ -4209,6 +4209,27 @@ h1, h2{
 #acidity-halloween-music-night .feature-eyebrow,
 #acidity-halloween-music-night .feature-tag,
 #acidity-halloween-music-night .feature-night-no{ color: #ef2b20; }
+#wonderful-world-louis-armstrong .feature-programme-art{
+  max-width: 900px;
+  margin-inline: auto;
+  background: #f7f6ed;
+  border-color: #111;
+}
+#wonderful-world-louis-armstrong .feature-programme-art .poster-motion{
+  aspect-ratio: 3 / 4;
+}
+#wonderful-world-louis-armstrong .feature-programme-art img,
+#wonderful-world-louis-armstrong .feature-programme-art video{
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+#wonderful-world-louis-armstrong .feature-ticket-banner{ border-color: #df725f; }
+#wonderful-world-louis-armstrong .feature-ticket-banner .btn{ background: #df725f; }
+#wonderful-world-louis-armstrong .feature-info-banner strong,
+#wonderful-world-louis-armstrong .feature-eyebrow,
+#wonderful-world-louis-armstrong .feature-tag,
+#wonderful-world-louis-armstrong .feature-night-no{ color: #c95847; }
 .feature-programme-copy{
   display: grid;
   grid-template-columns: repeat(12, 1fr);
