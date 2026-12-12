@@ -54,7 +54,7 @@
     const posterSrc = `assets/images/${ev.poster}`;
     return `<span class="poster-motion">
       <img class="poster-motion-static" src="${posterSrc}" alt="${escapeHtml(alt)}">
-      <video class="poster-motion-video" muted loop playsinline preload="metadata" data-hover-video aria-hidden="true">
+      <video class="poster-motion-video" muted loop playsinline preload="${ev.videoPreload || 'metadata'}" data-hover-video aria-hidden="true">
         <source src="assets/video/${ev.video}" type="${videoMime(ev.video)}">
       </video>
     </span>`;
