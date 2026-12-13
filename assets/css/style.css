@@ -4450,3 +4450,26 @@ body{
 }
 
 .performer-feature[hidden]{ display:none !important; }
+
+
+/* HK POP images only (home + menu) */
+.summer-special{ box-sizing:border-box; max-width:100%; }
+.summer-special *, .summer-special *::before, .summer-special *::after{ box-sizing:border-box; }
+.summer-special-grid{
+  display:grid;
+  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+  gap:1.25rem;
+  align-items:start;
+}
+.summer-special-photo,.summer-special-matrix{ margin:0; min-width:0; }
+.summer-special-photo img,.summer-special-matrix img{
+  display:block; width:100%; max-width:100%; height:auto;
+  border:1px solid #0b0c0c; background:#f2f0e9;
+}
+.summer-special-menu-image{ margin:2rem auto 0; }
+.summer-special-matrix.summer-special-menu-image{ width:min(100%,42rem); }
+.summer-special-photo.summer-special-menu-image{ width:min(100%,22rem); }
+@media (max-width:640px){
+  .summer-special-grid{ grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .summer-special-grid .summer-special-photo{ width:min(100%,22rem); margin-inline:auto; }
+}

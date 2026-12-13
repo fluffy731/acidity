@@ -528,13 +528,13 @@
 
   // ---- Hero -----------------------------------------------------------
 
-  function renderHero(ev, featureEv) {
+  function renderHero(ev, featureEv, extraEv) {
     const root = document.getElementById('hero-feature-root');
     if (!root || !ev) return;
 
     const slideHtml = (item, index, isFeature) => {
       const posterSrc = item.poster ? `assets/images/${item.poster}` : 'assets/images/posters/coffee-rave-24-may.jpg';
-      const titleHtml = item.artist ? `${escapeHtml(item.title)}<br>${escapeHtml(item.artist)}` : escapeHtml(item.title);
+      const titleHtml = item.artist && !item.heroTitleOnly ? `${escapeHtml(item.title)}<br>${escapeHtml(item.artist)}` : escapeHtml(item.title);
       const genreLine = (item.genres || []).join(' / ');
       const desc = item.heroDescription
         ? item.heroDescription
@@ -577,7 +577,7 @@
         <div class="hero-feature-body">
           <div class="hero-eyebrow">${isFeature ? `FEATURE PROGRAMME / ${item.dateEnd ? 'TWO NIGHTS' : 'ONE NIGHT'}` : 'CURRENT PROGRAMME / RICHMOND, MELBOURNE'}</div>
           <p class="hero-lead">${isFeature ? (item.featureLead || 'Live music.<br>After dark.') : 'Coffee by day.<br>Live sound after dark.'}</p>
-          <span class="hero-feature-tag">${isFeature ? `${String(dayNum(item.dateStart)).padStart(2, '0')} ${monthShort(item.dateStart).toUpperCase()} ${yearOf(item.dateStart)}` : `Next Session${fileTag}`}</span>
+          <span class="hero-feature-tag">${index === 0 && !isFeature ? `Next Session${fileTag}` : `${String(dayNum(item.dateStart)).padStart(2, '0')} ${monthShort(item.dateStart).toUpperCase()} ${yearOf(item.dateStart)}`}</span>
           <h2 class="hero-feature-title">${titleHtml}</h2>
           <p class="hero-feature-desc">${desc}</p>
           ${earlyBirdCountdown(item, 'hero')}
@@ -587,14 +587,16 @@
           </div>
           <div class="hero-actions">
             ${primaryCta}
-            <a href="${isFeature ? `#${escapeHtml(item.id)}` : 'events.html'}" class="btn btn-outline">${isFeature ? 'Feature Details' : 'Full Programme'}</a>
+            <a href="${item.isFeature ? `#${escapeHtml(item.id)}` : 'events.html'}" class="btn btn-outline">${item.isFeature ? 'Feature Details' : 'Full Programme'}</a>
           </div>
         </div>
       </article>`;
     };
 
-    const slides = [slideHtml(ev, 0, false)];
-    if (featureEv && featureEv.id !== ev.id) slides.push(slideHtml(featureEv, 1, true));
+    const heroItems = [ev, extraEv, featureEv]
+      .filter((item, i, arr) => item && arr.findIndex(other => other && other.id === item.id) === i)
+      .sort((a, b) => a.dateStart.localeCompare(b.dateStart));
+    const slides = heroItems.map((item, index) => slideHtml(item, index, !!item.isFeature));
     root.innerHTML = `${slides.join('\n')}
       ${slides.length > 1 ? `<nav class="hero-carousel-nav" aria-label="Featured programme slides">
         ${slides.map((_, index) => `<button type="button" data-hero-dot="${index}" aria-label="Show slide ${index + 1}" aria-current="${index === 0 ? 'true' : 'false'}"><span>${String(index + 1).padStart(2, '0')}</span></button>`).join('')}
@@ -781,8 +783,13 @@
       }
     }
 
-    // Hero — current programme plus the multi-night feature programme
-    renderHero(upcomingPublic[0], programmePublic.find(ev => ev.isFeature));
+    // Hero — next session, Christmas Jazz Medley (while upcoming), plus the
+    // multi-night feature programme, in date order
+    renderHero(
+      upcomingPublic[0],
+      programmePublic.find(ev => ev.isFeature),
+      upcomingPublic.find(ev => ev.id === 'christmas-jazz-medley-20-dec')
+    );
 
     // What's On — append generated cards after the wo-anchor marker
     const woAnchor = document.getElementById('wo-anchor-upcoming');
