@@ -746,6 +746,7 @@ const VENUE_EVENTS = [
     dateStart: '2026-12-20',
     title: 'Christmas Jazz Medley',
     artist: 'Yolanda Li',
+    heroTitleOnly: true,
     genres: ['Christmas Jazz', 'Swing', 'Soul', 'Improvisation'],
     music: '20:00',
     timeEnd: '22:00',

@@ -534,7 +534,7 @@
 
     const slideHtml = (item, index, isFeature) => {
       const posterSrc = item.poster ? `assets/images/${item.poster}` : 'assets/images/posters/coffee-rave-24-may.jpg';
-      const titleHtml = item.artist ? `${escapeHtml(item.title)}<br>${escapeHtml(item.artist)}` : escapeHtml(item.title);
+      const titleHtml = item.artist && !item.heroTitleOnly ? `${escapeHtml(item.title)}<br>${escapeHtml(item.artist)}` : escapeHtml(item.title);
       const genreLine = (item.genres || []).join(' / ');
       const desc = item.heroDescription
         ? item.heroDescription
