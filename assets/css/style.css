@@ -4452,7 +4452,7 @@ body{
 .performer-feature[hidden]{ display:none !important; }
 
 
-/* HK POP Summer Special feature (home + menu) */
+/* HK POP images only (home + menu) */
 .summer-special{ box-sizing:border-box; max-width:100%; }
 .summer-special *, .summer-special *::before, .summer-special *::after{ box-sizing:border-box; }
 .summer-special-grid{
@@ -4460,48 +4460,16 @@ body{
   grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
   gap:1.25rem;
   align-items:start;
-  margin-top:2rem;
 }
 .summer-special-photo,.summer-special-matrix{ margin:0; min-width:0; }
 .summer-special-photo img,.summer-special-matrix img{
   display:block; width:100%; max-width:100%; height:auto;
   border:1px solid #0b0c0c; background:#f2f0e9;
 }
-.summer-special-matrix figcaption{
-  margin-top:.55rem; color:#6d6e6b;
-  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.04em;
-}
-.summer-special-list{
-  grid-column:1 / -1;
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:1px; padding:1px; background:#0b0c0c;
-}
-.summer-special-drink{ min-width:0; padding:1rem; background:#f2f0e9; color:#0b0c0c; }
-.summer-special-drink h3{ margin:.35rem 0 .45rem; font-size:1.05rem; line-height:1.15; overflow-wrap:break-word; }
-.summer-special-drink p{ margin:0; color:#4d4f4c; font-size:.88rem; line-height:1.5; overflow-wrap:break-word; }
-.summer-special-drink .summer-special-plot{
-  color:#c8102e; font-family:var(--font-mono); font-size:.68rem;
-  letter-spacing:.06em; text-transform:uppercase;
-}
-.summer-special-drink .summer-special-tag{
-  margin-top:.55rem; color:#1546d8; font-family:var(--font-mono);
-  font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
-}
-.summer-special--menu{
-  margin:0 0 3rem; padding:2rem 0 3rem;
-  border-top:1px solid #0b0c0c; border-bottom:1px solid #0b0c0c;
-}
-.summer-special--menu h2{
-  margin:.75rem 0 1rem; color:#0b0c0c;
-  font-size:clamp(2.4rem,6vw,5rem); line-height:.92; letter-spacing:-.04em;
-}
-.summer-special-intro{ max-width:42rem; margin:0; color:#6d6e6b; line-height:1.6; }
-@media (max-width:860px){
-  .summer-special-list{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
+.summer-special-menu-image{ margin:2rem auto 0; }
+.summer-special-matrix.summer-special-menu-image{ width:min(100%,42rem); }
+.summer-special-photo.summer-special-menu-image{ width:min(100%,22rem); }
 @media (max-width:640px){
-  .summer-special-grid{ grid-template-columns:minmax(0,1fr); gap:1rem; margin-top:1.5rem; }
-  .summer-special-photo{ width:min(100%,22rem); margin-inline:auto; }
-  .summer-special-list{ grid-template-columns:minmax(0,1fr); }
-  .summer-special-drink{ padding:.9rem; }
+  .summer-special-grid{ grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .summer-special-grid .summer-special-photo{ width:min(100%,22rem); margin-inline:auto; }
 }
