@@ -434,7 +434,7 @@ img{ max-width: 100%; display: block; }
 }
 .about-photo img{ width: 100%; height: 100%; object-fit: cover; }
 
-.about-tags{
+.about-banner-photo{margin:0 0 18px}.about-banner-photo img{aspect-ratio:21/9}.about-tags{
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
@@ -3602,7 +3602,7 @@ h1, h2{
 .newsletter-index{ align-self:start; font-family:var(--font-mono); font-size:.62rem; color:var(--journal-blue); }
 .programme-newsletter h3{ margin:0; font-size:clamp(2rem,4vw,4rem); text-transform:uppercase; }
 .programme-newsletter p{ max-width:38rem; margin:.4rem 0 0; color:var(--journal-grey); }
-.programme-newsletter form{ display:flex; gap:.6rem; }
+.programme-newsletter{grid-template-columns:auto 1fr 220px minmax(280px,.8fr)}.programme-newsletter-poster{margin:0;max-width:320px}.programme-newsletter-poster img{display:block;width:100%;height:auto;border:1px solid var(--journal-ink)}.programme-newsletter form{ display:flex; gap:.6rem; }
 .programme-newsletter input{ min-width:0; width:100%; padding:.8rem; color:var(--journal-ink); background:transparent; border:1px solid var(--journal-ink); font-family:var(--font-mono); }
 .visit-faq,
 .artists-call{
