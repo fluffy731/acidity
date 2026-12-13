@@ -754,6 +754,7 @@ const VENUE_EVENTS = [
     ctaLabel: 'Tickets $20 ↗',
     ticketUrl: 'https://events.humanitix.com/jazz-session-christmas-jazz-medley',
     poster: 'posters/christmas-jazz-medley-20-dec.jpg',
+    preservePoster: true,
     description: 'A one-night live jazz set mixing Christmas standards with swing, soul and improvisation, led by vocalist Yolanda Li.',
     lineup: ['Vocal — Yolanda Li', 'Guitar — Tony Yang', 'Drums — Zayne Guo', 'Bass — James Shortland', 'Trumpet — Jerry Li (Special Guest)'],
     price: 'General Admission $20',
