@@ -87,13 +87,8 @@ function initProgrammeIntro() {
       .filter(event => event.isPublic && event.poster && (event.dateStart >= today || (event.dateEnd && event.dateEnd >= today)))
       .sort((a, b) => a.dateStart.localeCompare(b.dateStart))[0];
     if (featured) {
-      const poster = intro.querySelector('[data-intro-poster]');
       const title = intro.querySelector('[data-intro-title]');
       const date = intro.querySelector('[data-intro-date]');
-      if (poster) {
-        poster.src = `assets/images/${featured.poster}`;
-        poster.alt = `${featured.title} poster`;
-      }
       if (title) title.textContent = featured.title;
       if (date) {
         const parts = featured.dateStart.split('-');
