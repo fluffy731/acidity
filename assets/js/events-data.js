@@ -722,6 +722,7 @@ const VENUE_EVENTS = [
     dateStart: '2026-12-18',
     title: 'James Shortland Quartet',
     artist: 'James Shortland',
+    heroTitleOnly: true,
     genres: ['Live Jazz', 'Jazz Quartet', 'Double Bass'],
     music: '20:30',
     timeEnd: '22:30',
