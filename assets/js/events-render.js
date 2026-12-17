@@ -22,14 +22,15 @@
   function monthLong(iso) { return MONTHS_LONG[toDateObj(iso).getMonth()]; }
   function yearOf(iso) { return toDateObj(iso).getFullYear(); }
 
-  function todayIsoMelbourne() {
+  function melbourneNow() {
     const parts = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'Australia/Melbourne',
-      year: 'numeric', month: '2-digit', day: '2-digit'
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     }).formatToParts(new Date());
     const map = {};
     parts.forEach(p => { map[p.type] = p.value; });
-    return `${map.year}-${map.month}-${map.day}`;
+    return { date: `${map.year}-${map.month}-${map.day}`, time: `${map.hour}:${map.minute}` };
   }
 
   function fmt12(t) {
@@ -528,6 +529,30 @@
 
   // ---- Hero -----------------------------------------------------------
 
+  function renderProgrammeIntro(ev) {
+    const intro = document.getElementById('programme-intro');
+    if (!intro) return;
+    if (!ev) {
+      intro.remove();
+      return;
+    }
+
+    const poster = intro.querySelector('[data-intro-poster]');
+    const title = intro.querySelector('[data-intro-title]');
+    const date = intro.querySelector('[data-intro-date]');
+    const end = ev.dateEnd || ev.dateStart;
+    const day = String(dayNum(ev.dateStart)).padStart(2, '0');
+    const endDay = String(dayNum(end)).padStart(2, '0');
+    if (poster) {
+      poster.src = `assets/images/${ev.poster || 'posters/coffee-rave-24-may.jpg'}`;
+      poster.alt = ev.poster ? `${fullTitle(ev)} poster` : 'Acidity programme artwork';
+    }
+    if (title) title.textContent = fullTitle(ev);
+    if (date) date.textContent = (ev.dateEnd && monthShort(ev.dateStart) !== monthShort(end)
+      ? `${day} ${monthShort(ev.dateStart)} – ${endDay} ${monthShort(end)} ${yearOf(end)}`
+      : `${day}${ev.dateEnd ? '–' + endDay : ''} ${monthShort(end)} ${yearOf(end)}`).toUpperCase();
+  }
+
   function renderHero(ev, featureEv, extraEv) {
     const root = document.getElementById('hero-feature-root');
     if (!root || !ev) return;
@@ -756,11 +781,17 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     if (typeof VENUE_EVENTS === 'undefined') return;
-    const today = todayIsoMelbourne();
+    const { date: today, time: now } = melbourneNow();
     const upcoming = VENUE_EVENTS
       .filter(ev => ev.dateStart >= today || (ev.dateEnd && ev.dateEnd >= today))
       .sort((a, b) => a.dateStart.localeCompare(b.dateStart));
     const upcomingPublic = upcoming.filter(ev => ev.isPublic);
+    const spotlightEvents = upcomingPublic.filter(ev => {
+      if (ev.ticketStatus === 'cancelled') return false;
+      const lastDate = ev.dateEnd || ev.dateStart;
+      return lastDate > today || (lastDate === today && (!ev.timeEnd || now < ev.timeEnd));
+    });
+    const nextProgramme = spotlightEvents[0];
     const programmePublic = VENUE_EVENTS
       .filter(ev => ev.isPublic)
       .sort((a, b) => a.dateStart.localeCompare(b.dateStart));
@@ -770,8 +801,7 @@
     // upcoming ticketed or RSVP event with artwork, and hides itself when none remain
     const featureCard = document.querySelector('.performer-feature');
     if (featureCard && featureCard.hasAttribute('data-auto-feature')) {
-      const heroEv = upcomingPublic[0];
-      const pick = upcomingPublic.find(ev => ev !== heroEv && ev.poster && ev.ticketUrl && ['book', 'rsvp'].includes(ev.ctaType));
+      const pick = spotlightEvents.find(ev => ev !== nextProgramme && ev.poster && ev.ticketUrl && ['book', 'rsvp'].includes(ev.ctaType));
       if (!pick) {
         featureCard.hidden = true;
       } else {
@@ -786,12 +816,12 @@
       }
     }
 
-    // Hero — next session, Christmas Jazz Medley (while upcoming), plus the
-    // multi-night feature programme, in date order
+    // The entry cover and first hero slide share the next public programme.
+    renderProgrammeIntro(nextProgramme);
     renderHero(
-      upcomingPublic[0],
-      programmePublic.find(ev => ev.isFeature),
-      upcomingPublic.find(ev => ev.id === 'christmas-jazz-medley-20-dec')
+      nextProgramme,
+      spotlightEvents.find(ev => ev.isFeature),
+      spotlightEvents.find(ev => ev.id === 'christmas-jazz-medley-20-dec')
     );
 
     // What's On — append generated cards after the wo-anchor marker

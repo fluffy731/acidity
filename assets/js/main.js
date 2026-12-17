@@ -81,23 +81,6 @@ function initProgrammeIntro() {
   const melbourneDay = `${dayParts.year}-${dayParts.month}-${dayParts.day}`;
   const isReturnVisit = lastSeen === melbourneDay;
 
-  if (typeof VENUE_EVENTS !== 'undefined') {
-    const today = melbourneDay;
-    const featured = VENUE_EVENTS
-      .filter(event => event.isPublic && event.poster && (event.dateStart >= today || (event.dateEnd && event.dateEnd >= today)))
-      .sort((a, b) => a.dateStart.localeCompare(b.dateStart))[0];
-    if (featured) {
-      const title = intro.querySelector('[data-intro-title]');
-      const date = intro.querySelector('[data-intro-date]');
-      if (title) title.textContent = featured.title;
-      if (date) {
-        const parts = featured.dateStart.split('-');
-        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-        date.textContent = `${parts[2]} ${months[Number(parts[1]) - 1]} ${parts[0]}`;
-      }
-    }
-  }
-
   if (reducedMotion) {
     intro.remove();
     return;
