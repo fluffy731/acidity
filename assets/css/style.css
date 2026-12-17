@@ -434,29 +434,20 @@ img{ max-width: 100%; display: block; }
 }
 .about-photo img{ width: 100%; height: 100%; object-fit: cover; }
 
-.about-banner-photo{
-  /* Natural room-photo ratio (1520x1146); the width cap keeps max-height from cropping it. */
-  width: min(100%, calc(min(70vh, 32rem) * 4 / 3));
-  aspect-ratio: 4 / 3;
-  max-height: min(70vh, 32rem);
-  margin: 0 auto 18px;
-  overflow: hidden;
-  border-radius: var(--radius);
+.about-room-photos{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 18px;
 }
-/* .page-home outranks the later .summer-special-photo img height:auto. */
-.page-home .about-banner-photo img{
+.about-room-photos img{
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  /* Straighten the back window/bar horizon, which slopes down to the right;
-     the slight scale covers the corners without losing the chess or tinsel. */
-  transform: rotate(-1.2deg) scale(1.03);
+  height: auto;
 }
 @media (max-width: 640px){
-  .about-banner-photo{
-    width: 100%;
-    max-height: none;
+  .about-room-photos{
+    grid-template-columns: minmax(0, 1fr);
     margin-bottom: 14px;
   }
 }
