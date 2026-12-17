@@ -696,9 +696,11 @@
       if (ev.poster) item.image = `${location.origin}/assets/images/${ev.poster}`;
       const description = ev.detailDescription || ev.description || (ev.genres || []).join(', ');
       if (description) item.description = description.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&');
+      if (ev.status === 'free') item.isAccessibleForFree = true;
       if (ev.ticketUrl) {
         item.offers = { '@type': 'Offer', url: ev.ticketUrl, priceCurrency: 'AUD', availability: ev.ticketStatus === 'sold-out' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' };
-        if (ev.earlyBirdPrice) item.offers.price = ev.earlyBirdPrice.replace(/[^0-9.]/g, '');
+        if (ev.status === 'free') item.offers.price = 0;
+        else if (ev.earlyBirdPrice) item.offers.price = ev.earlyBirdPrice.replace(/[^0-9.]/g, '');
       }
       return item;
     });
@@ -765,11 +767,11 @@
     addEventStructuredData(upcomingPublic);
 
     // Homepage "Upcoming Programme" feature card — auto-selects the next
-    // upcoming ticketed event with artwork, and hides itself when none remain
+    // upcoming ticketed or RSVP event with artwork, and hides itself when none remain
     const featureCard = document.querySelector('.performer-feature');
     if (featureCard && featureCard.hasAttribute('data-auto-feature')) {
       const heroEv = upcomingPublic[0];
-      const pick = upcomingPublic.find(ev => ev !== heroEv && ev.poster && ev.ticketUrl && ev.ctaType === 'book');
+      const pick = upcomingPublic.find(ev => ev !== heroEv && ev.poster && ev.ticketUrl && ['book', 'rsvp'].includes(ev.ctaType));
       if (!pick) {
         featureCard.hidden = true;
       } else {
