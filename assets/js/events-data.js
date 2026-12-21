@@ -762,6 +762,26 @@ const VENUE_EVENTS = [
     isPublic: true
   },
   {
+    id: 'cincopa-boxing-day-26-dec',
+    dateStart: '2026-12-26',
+    title: 'Boxing Day Latin Jazz',
+    artist: 'CÍNCOPA',
+    badge: 'CÍNCOPA',
+    genres: ['Latin Jazz'],
+    music: '21:00',
+    timeEnd: '23:00',
+    status: 'free',
+    ctaType: 'free',
+    ctaLabel: 'Free Entry',
+    poster: 'posters/cincopa-boxing-day-26-dec.jpg',
+    preservePoster: true,
+    description: 'CÍNCOPA brings a five-piece Latin jazz set to acidity. for Boxing Day, exploring rhythms and jazz standards from Cuba, Puerto Rico and the US.',
+    schedule: ['9PM — Performance begins', '11PM — Finish'],
+    admission: 'Free entry.',
+    calType: 'session',
+    isPublic: true
+  },
+  {
     id: 'wonderful-world-louis-armstrong',
     dateStart: '2027-01-02',
     dateEnd: '2027-01-03',
