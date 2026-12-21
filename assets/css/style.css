@@ -725,6 +725,8 @@ img{ max-width: 100%; display: block; }
 }
 /* Keep Saturday event details inside the calendar on narrow screens. */
 @media (max-width: 600px){
+  #availability-cal .cal-grid{ grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  #availability-cal .cal-day{ min-width: 0; aspect-ratio: auto; }
   #availability-cal .cal-day:nth-child(7n) .cal-tip{
     left: auto;
     right: 0;
