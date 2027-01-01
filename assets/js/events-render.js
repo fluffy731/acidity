@@ -548,6 +548,8 @@
       poster.alt = ev.poster ? `${fullTitle(ev)} poster` : 'Acidity programme artwork';
     }
     if (title) title.textContent = fullTitle(ev);
+    const issueDate = intro.querySelector('[data-intro-issue-date]');
+    if (issueDate) issueDate.textContent = `${monthShort(ev.dateStart)} ${yearOf(ev.dateStart)}`.toUpperCase();
     if (date) date.textContent = (ev.dateEnd && monthShort(ev.dateStart) !== monthShort(end)
       ? `${day} ${monthShort(ev.dateStart)} – ${endDay} ${monthShort(end)} ${yearOf(end)}`
       : `${day}${ev.dateEnd ? '–' + endDay : ''} ${monthShort(end)} ${yearOf(end)}`).toUpperCase();

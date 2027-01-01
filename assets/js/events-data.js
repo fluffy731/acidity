@@ -812,6 +812,26 @@ const VENUE_EVENTS = [
     calType: 'feature',
     isPublic: true,
     isFeature: true
+  },
+  {
+    id: 'new-york-connection-10-jan',
+    dateStart: '2027-01-10',
+    title: 'New York Connection',
+    genres: ['Live Jazz', 'Jazz Quartet'],
+    music: '20:00',
+    timeEnd: '22:00',
+    status: 'free',
+    ctaType: 'rsvp',
+    ctaLabel: 'Free RSVP ↗',
+    ticketUrl: 'https://events.humanitix.com/new-york-connection-or-live-jazz-at-acidity',
+    poster: 'posters/new-york-connection-10-jan.jpg',
+    preservePoster: true,
+    description: 'New York–based saxophonist Tess Overmyer joins Hugh Stuckey, James Shortland and Lewis Pierre for a live jazz quartet at acidity. All-day happy hour with $10 Japanese lager pints.',
+    lineup: ['Tess Overmyer', 'Hugh Stuckey', 'James Shortland', 'Lewis Pierre'],
+    schedule: ['8PM — Performance begins', '10PM — Finish'],
+    admission: 'Free entry. Reserve your spot on Humanitix.',
+    calType: 'session',
+    isPublic: true
   }
 ];
 
