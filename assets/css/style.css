@@ -723,10 +723,19 @@ img{ max-width: 100%; display: block; }
   visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
-/* Keep Saturday event details inside the calendar on narrow screens. */
+/* Keep event details inside the calendar on narrow screens. */
 @media (max-width: 600px){
   #availability-cal .cal-grid{ grid-template-columns: repeat(7, minmax(0, 1fr)); }
   #availability-cal .cal-day{ min-width: 0; aspect-ratio: auto; }
+  #availability-cal .cal-tip{ max-width: min(200px, 55vw); }
+  #availability-cal .cal-day:nth-child(7n+1) .cal-tip,
+  #availability-cal .cal-day:nth-child(7n+2) .cal-tip,
+  #availability-cal .cal-day:nth-child(7n+3) .cal-tip{
+    left: 0;
+    transform: translateY(0);
+  }
+  #availability-cal .cal-day:nth-child(7n+5) .cal-tip,
+  #availability-cal .cal-day:nth-child(7n+6) .cal-tip,
   #availability-cal .cal-day:nth-child(7n) .cal-tip{
     left: auto;
     right: 0;
